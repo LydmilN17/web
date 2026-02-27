@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <title>За Явор с любов</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 5rem;
+            color: #d63031;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.2);
+            z-index: 10;
+            text-align: center;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .floating-img {
+            position: absolute;
+            width: 200px;
+            border: 8px solid white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            border-radius: 15px;
+            animation: floatAround 6s infinite ease-in-out;
+            z-index: 5;
+            object-fit: cover; /* За да не се разтягат снимките */
+            height: 250px;
+        }
+
+        @keyframes floatAround {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(40px, -60px) rotate(8deg); }
+            66% { transform: translate(-40px, 30px) rotate(-8deg); }
+        }
+
+        .heart {
+            position: absolute;
+            color: #e84393;
+            font-size: 2rem;
+            animation: flyUp 4s linear infinite;
+            opacity: 0;
+            z-index: 1;
+        }
+
+        @keyframes flyUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>ЯВОРЕ, АЗ ТЕ ОБИЧАМММ! ❤️</h1>
+
+    <img src="https://cdn.discordapp.com/attachments/1216837940647563439/1463623871084232876/9243cf43-104c-43f9-8843-9bd0fac586db.jpg?ex=69a2a033&is=69a14eb3&hm=36112486f4d5dcae9f1fc1d117a99a983f0a7c25ab831ad20104a9ee169a5dfe&" class="floating-img" style="top: 5%; left: 10%; animation-delay: 0s;">
+    
+    <img src="https://cdn.discordapp.com/attachments/1216837940647563439/1463623893733478643/2983656a-b57a-43ed-a99f-5a8e18f5d93b.jpg?ex=69a2a039&is=69a14eb9&hm=8c09ed103456546ea09e2f170db05acd07aea2fa8fb6376587797f4e84bea5cc&" class="floating-img" style="top: 50%; right: 10%; animation-delay: 1s;">
+    
+    <img src="https://cdn.discordapp.com/attachments/1216837940647563439/1466551975670976643/IMG_20250113_152122.jpg?ex=69a2bb36&is=69a169b6&hm=f3e6dfddf08ae437e260edd241f7b320bc1c43871a722fa5305b2309de798076&" class="floating-img" style="bottom: 10%; left: 20%; animation-delay: 2s;">
+    
+    <img src="https://cdn.discordapp.com/attachments/1216837940647563439/1469405063473532948/IMG_2698.png?ex=69a2905b&is=69a13edb&hm=609851b1c9aad7a69134ffcd5a4287ad8d629b9c531afcd33441be6b9615b81f&" class="floating-img" style="top: 20%; right: 25%; animation-delay: 3s;">
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 4000);
+        }
+        setInterval(createHeart, 300);
+    </script>
+
+</body>
+</html>
